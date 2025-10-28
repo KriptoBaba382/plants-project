@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление растениями</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Управление растениями</h1>
+
+        <div class="form-section">
+            <h2>Добавить новое растение</h2>
+            <form id="plantForm">
+                <div class="form-group">
+                    <label for="plantType" class="required">Тип растения</label>
+                    <select id="plantType" required>
+                        <option value="">Выберите тип растения</option>
+                        <option value="fern">Папоротник</option>
+                        <option value="spruce">Ель обыкновенная</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="name" class="required">Название</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description" class="required">Описание</label>
+                    <textarea id="description" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="species" class="required">Вид</label>
+                    <input type="text" id="species" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age" class="required">Возраст (лет)</label>
+                    <input type="number" id="age" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="plantClass" class="required">Класс</label>
+                    <input type="text" id="plantClass" required>
+                </div>
+                <div id="fernFields" class="specific-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="sporeSize" class="required">Размер спорангия (мм)</label>
+                        <input type="number" id="sporeSize" min="0" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="toxicityLevel" class="required">Уровень токсичности</label>
+                        <select id="toxicityLevel">
+                            <option value="Низкий">Низкий</option>
+                            <option value="Средний">Средний</option>
+                            <option value="Высокий">Высокий</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="spruceFields" class="specific-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="coneSize" class="required">Размер шишки (см)</label>
+                        <input type="number" id="coneSize" min="0" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="needleLength" class="required">Длина хвои (см)</label>
+                        <input type="number" id="needleLength" min="0" step="0.1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="habitat" class="required">Ареал произрастания</label>
+                    <input type="text" id="habitat" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="uses" class="required">Область применения</label>
+                    <select id="uses" required>
+                        <option value="">Выберите область применения</option>
+                        <option value="пищевая промышленность">Пищевая промышленность</option>
+                        <option value="лекарственные препараты">Лекарственные препараты</option>
+                        <option value="сельское хозяйство">Сельское хозяйство</option>
+                        <option value="декоративное">Декоративное</option>
+                        <option value="строительство">Строительство</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="discoverer" class="required">Первооткрыватель</label>
+                    <input type="text" id="discoverer" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="location" class="required">Место произрастания</label>
+                    <input type="text" id="location" required>
+                </div>
+
+                <button type="submit">Сохранить</button>
+            </form>
+        </div>
+
+        <div class="table-section">
+            <h2>Список растений</h2>
+            <table id="plantsTable">
+                <thead>
+                    <tr>
+                        <th>Тип</th>
+                        <th>Название</th>
+                        <th>Описание</th>
+                        <th>Вид</th>
+                        <th>Возраст</th>
+                        <th>Класс</th>
+                        <th>Специфические свойства</th>
+                        <th>Ареал</th>
+                        <th>Применение</th>
+                        <th>Первооткрыватель</th>
+                        <th>Место</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="plantsTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="classes.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
